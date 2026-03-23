@@ -1,0 +1,51 @@
+environments: 
+  dev:
+    values:
+      - ./environments/common.yaml
+      - ./environments/dev.yaml
+  prod:
+    values:
+      - ./environments/common.yaml
+      - ./environments/prod.yaml
+
+---
+
+helmDefaults:
+  atomic: true
+  cleanupOnFail: true
+  timeout: 600
+  recreatePods: false
+  force: false
+  historyMax: 10
+  createNamespace: true
+  devel: false
+  reuseValues: false
+  skipDeps: false
+  cascade: background
+  insecureSkipTLSVerify: false
+
+repositories:
+  - name: kubernetes-dashboard
+    url: https://kubernetes-retired.github.io/dashboard/
+
+  - name: node-local-dns
+    url: https://raw.githubusercontent.com/deliveryhero/helm-charts/refs/heads/master/
+
+releases:
+  - name: kubernetes-dashboard
+    namespace: kubernetes-dashboard
+    labels:
+      app: kubernetes-dashboard
+    chart: kubernetes-dashboard/kubernetes-dashboard
+    version: 7.0.0
+    values:
+      - ./values/common/kubernetes-dashboard.yaml
+      - ./values/{{ .Environment.Name }}/kubernetes-dashboard.yaml
+
+  # - name: nodelocal-dns
+  #   namespace: kube-system
+  #   chart: node-local-dns/node-local-dns
+  #   version: 2.7.0
+  #   values:
+  #     - ./values/common/nodelocal-dns.yaml
+  #     - ./values/{{ .Environment.Name }}/nodelocal-dns.yaml

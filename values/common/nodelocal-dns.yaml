@@ -1,0 +1,3 @@
+config:
+  bindIp: true 
+  dnsDomain: "cluster.local"
