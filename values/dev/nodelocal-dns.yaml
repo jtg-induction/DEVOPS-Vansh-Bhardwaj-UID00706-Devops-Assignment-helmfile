@@ -1,0 +1,6 @@
+config:
+  bindIp: true 
+  localDns: "169.254.20.25"
+  dnsServer: "10.2.0.10"
+  dnsDomain: "cluster.local"
+  enableLogging: true
